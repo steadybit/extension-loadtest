@@ -11,9 +11,9 @@ require (
 	github.com/steadybit/advice-kit/go/advice_kit_api v1.2.5
 	github.com/steadybit/discovery-kit/go/discovery_kit_api v1.7.2
 	github.com/steadybit/discovery-kit/go/discovery_kit_commons v0.3.2
-	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.5.0
+	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.5.1
 	github.com/steadybit/event-kit/go/event_kit_api v1.6.4
-	github.com/steadybit/extension-kit v1.13.0
+	github.com/steadybit/extension-kit v1.13.1
 	github.com/steadybit/preflight-kit/go/preflight_kit_api v1.4.8
 	github.com/steadybit/preflight-kit/go/preflight_kit_sdk/v2 v2.2.1
 	github.com/stretchr/testify v1.12.1
@@ -33,7 +33,7 @@ require (
 	github.com/go-openapi/jsonpointer v1.0.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.31.0 // indirect
-	github.com/klauspost/compress v1.20.4 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/oapi-codegen/runtime v1.8.0 // indirect
