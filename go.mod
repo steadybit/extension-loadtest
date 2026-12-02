@@ -7,13 +7,13 @@ require (
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/rs/zerolog v1.35.1
 	github.com/steadybit/action-kit/go/action_kit_api/v2 v2.11.2
-	github.com/steadybit/action-kit/go/action_kit_sdk v1.4.1
+	github.com/steadybit/action-kit/go/action_kit_sdk v1.4.3
 	github.com/steadybit/advice-kit/go/advice_kit_api v1.2.5
 	github.com/steadybit/discovery-kit/go/discovery_kit_api v1.7.2
 	github.com/steadybit/discovery-kit/go/discovery_kit_commons v0.3.2
-	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.5.1
+	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.5.2
 	github.com/steadybit/event-kit/go/event_kit_api v1.6.4
-	github.com/steadybit/extension-kit v1.13.1
+	github.com/steadybit/extension-kit v1.13.2
 	github.com/steadybit/preflight-kit/go/preflight_kit_api v1.4.8
 	github.com/steadybit/preflight-kit/go/preflight_kit_sdk/v2 v2.2.1
 	github.com/stretchr/testify v1.12.1
