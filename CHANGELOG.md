@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- feat: the log action shows its parameters in the groups "Fault Injection", "Parameter Types" and "Many Parameters" on platforms that support parameter groups
+- fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+- feat: the log action shows its parameters in the groups "Fault injection", "Parameter types" and "Many parameters" on platforms that support parameter groups
 
 ## v1.0.12
 
