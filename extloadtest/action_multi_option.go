@@ -55,7 +55,7 @@ func (l *multiOptionParameterAction) Describe() action_kit_api.ActionDescription
 				DefaultValue: new("none"),
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "static",
+						Label: "Static",
 						Value: "static",
 					},
 					action_kit_api.ParameterOptionsFromTargetAttribute{

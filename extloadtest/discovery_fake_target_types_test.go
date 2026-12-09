@@ -75,9 +75,9 @@ func TestIconAttributeMatchesTheDescribedIcon(t *testing.T) {
 func TestFakeTargetTypeLabelNamesTheIconCase(t *testing.T) {
 	withFakeTargetsPerType(t, 1)
 
-	require.Equal(t, "Flux Capacitor (none icon)", newFakeTargetDiscovery(0).DescribeTarget().Label.One)
+	require.Equal(t, "Flux capacitor (none icon)", newFakeTargetDiscovery(0).DescribeTarget().Label.One)
 	require.Equal(t, "Hoverboards (broken icon)", newFakeTargetDiscovery(1).DescribeTarget().Label.Other)
-	require.Equal(t, "Rubber Duck (valid icon)", newFakeTargetDiscovery(2).DescribeTarget().Label.One)
+	require.Equal(t, "Rubber duck (valid icon)", newFakeTargetDiscovery(2).DescribeTarget().Label.One)
 }
 
 // The shared attribute is described exactly once, no matter how many types run,
@@ -117,7 +117,7 @@ func TestFakeTargetDescriptionHasNoIcon(t *testing.T) {
 	require.Nil(t, description.Icon)
 	require.Equal(t, "com.steadybit.extension_loadtest.flux-capacitor", description.Id)
 	require.Equal(t, fakeTargetTypeCategory, *description.Category)
-	require.Equal(t, "Flux Capacitors (none icon)", description.Label.Other)
+	require.Equal(t, "Flux capacitors (none icon)", description.Label.Other)
 	require.NotEmpty(t, description.Table.Columns)
 }
 
@@ -202,16 +202,16 @@ func TestEveryFakeTargetTypeHasItsOwnAction(t *testing.T) {
 	require.Len(t, ids, len(fakeTargetTypeSpecs))
 }
 
-// The action picker shows the label and nothing else, so a shared "Do Nothing"
+// The action picker shows the label and nothing else, so a shared "Do nothing"
 // across all of them would be unusable.
 func TestFakeTargetTypeActionLabelsNameTheirType(t *testing.T) {
 	withFakeTargetsPerType(t, 1)
 
-	require.Equal(t, "Do Nothing (Flux Capacitor)", fakeTargetTypeAction(0).Describe().Label)
-	require.Equal(t, "Do Nothing (Hoverboard)", fakeTargetTypeAction(1).Describe().Label)
+	require.Equal(t, "Do nothing (Flux capacitor)", fakeTargetTypeAction(0).Describe().Label)
+	require.Equal(t, "Do nothing (Hoverboard)", fakeTargetTypeAction(1).Describe().Label)
 
 	// the shared constructor keeps its own label for the pre-existing registrations
-	require.Equal(t, "Do Nothing", NewDoNothingAction("com.steadybit.extension_container.container",
+	require.Equal(t, "Do nothing", NewDoNothingAction("com.steadybit.extension_container.container",
 		action_kit_api.TargetSelectionTemplate{}).Describe().Label)
 }
 

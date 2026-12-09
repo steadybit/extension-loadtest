@@ -54,7 +54,7 @@ func (r *recreateAction) NewEmptyState() RecreateActionState {
 func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.recreate", r.targetId),
-		Label:       "Recreate Targets",
+		Label:       "Recreate targets",
 		Description: "Simulate targets removal and creation by altering the id",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -71,7 +71,7 @@ func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "prepareFailureRate",
-				Label:        "Prepare Failure Rate",
+				Label:        "Prepare failure rate",
 				Description:  new("The rate of prepare calls to fail"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("0"),
@@ -79,8 +79,8 @@ func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "startFailureRate",
-				Label:        "Start Failure Rate",
-				Description:  new("The rate of Start calls to fail"),
+				Label:        "Start failure rate",
+				Description:  new("The rate of start calls to fail"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("0"),
 				Required:     new(true),

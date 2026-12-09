@@ -41,8 +41,8 @@ func (preflight *GithubActionPreflight) Describe() preflight_kit_api.PreflightDe
 	return preflight_kit_api.PreflightDescription{
 		Id:                      "com.steadybit.extension_loadtest.preflight.github-action",
 		Version:                 extbuild.GetSemverVersionStringOrUnknown(),
-		Label:                   "Github Action Preflight",
-		Description:             "This is a Preflight for the nightly Github Action which fails depending on the experiment name.",
+		Label:                   "GitHub Action preflight",
+		Description:             "This is a preflight for the nightly GitHub Action which fails depending on the experiment name.",
 		TargetAttributeIncludes: []string{"host.hostname", "k8s.deployment"},
 		Start:                   preflight_kit_api.MutatingEndpointReference{},
 		Status: preflight_kit_api.MutatingEndpointReferenceWithCallInterval{

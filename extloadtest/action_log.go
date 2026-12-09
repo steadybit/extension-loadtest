@@ -116,27 +116,27 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 				DefaultValue: new("none"),
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "no error",
+						Label: "No error",
 						Value: "none",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "prepare",
+						Label: "Prepare",
 						Value: "prepare",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "start",
+						Label: "Start",
 						Value: "start",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "status",
+						Label: "Status",
 						Value: "status",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "status (invalid property update)",
+						Label: "Status (invalid property update)",
 						Value: "statusPropertyUpdate",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "stop",
+						Label: "Stop",
 						Value: "stop",
 					},
 				}),
@@ -151,23 +151,23 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 				DefaultValue: new("none"),
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "no latency",
+						Label: "No latency",
 						Value: "none",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "prepare",
+						Label: "Prepare",
 						Value: "prepare",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "start",
+						Label: "Start",
 						Value: "start",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "status",
+						Label: "Status",
 						Value: "status",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "stop",
+						Label: "Stop",
 						Value: "stop",
 					},
 				}),
@@ -183,7 +183,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "targetFilter",
-				Label:        "Target Filter for error / latency",
+				Label:        "Target filter for error / latency",
 				Description:  new("For which target should we throw an error / add latency? '*' throws for all targets."),
 				DefaultValue: new("*"),
 				Type:         action_kit_api.ActionParameterTypeString,
@@ -278,7 +278,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "urlParameter",
-				Label:       "Just a dummy url parameter",
+				Label:       "Just a dummy URL parameter",
 				Description: new("This is not used."),
 				Type:        action_kit_api.ActionParameterTypeUrl,
 				Advanced:    new(true),
@@ -318,7 +318,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter21",
-				Label:    "Dummy Parameter 21",
+				Label:    "Dummy parameter 21",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -326,7 +326,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter22",
-				Label:    "Dummy Parameter 22",
+				Label:    "Dummy parameter 22",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -334,7 +334,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter23",
-				Label:    "Dummy Parameter 23",
+				Label:    "Dummy parameter 23",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -342,7 +342,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter24",
-				Label:    "Dummy Parameter 24",
+				Label:    "Dummy parameter 24",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -350,7 +350,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter25",
-				Label:    "Dummy Parameter 25",
+				Label:    "Dummy parameter 25",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -358,7 +358,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter26",
-				Label:    "Dummy Parameter 26",
+				Label:    "Dummy parameter 26",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -366,7 +366,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter27",
-				Label:    "Dummy Parameter 27",
+				Label:    "Dummy parameter 27",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -374,7 +374,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter28",
-				Label:    "Dummy Parameter 28",
+				Label:    "Dummy parameter 28",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -382,7 +382,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter29",
-				Label:    "Dummy Parameter 29",
+				Label:    "Dummy parameter 29",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -390,7 +390,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter30",
-				Label:    "Dummy Parameter 30",
+				Label:    "Dummy parameter 30",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -398,7 +398,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter31",
-				Label:    "Dummy Parameter 31",
+				Label:    "Dummy parameter 31",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -406,7 +406,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter32",
-				Label:    "Dummy Parameter 32",
+				Label:    "Dummy parameter 32",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -414,7 +414,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter33",
-				Label:    "Dummy Parameter 33",
+				Label:    "Dummy parameter 33",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -422,7 +422,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter34",
-				Label:    "Dummy Parameter 34",
+				Label:    "Dummy parameter 34",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),
@@ -430,7 +430,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:     "dummyParameter35",
-				Label:    "Dummy Parameter 35",
+				Label:    "Dummy parameter 35",
 				Type:     action_kit_api.ActionParameterTypeString,
 				Advanced: new(true),
 				Group:    new(groupManyParameters),

@@ -65,14 +65,14 @@ type fakeTargetTypeSpec struct {
 // fakeTargetTypeSpecs is the pool the registered types are taken from. A count
 // beyond the pool wraps around and disambiguates with a numeric suffix.
 var fakeTargetTypeSpecs = []fakeTargetTypeSpec{
-	{key: "flux-capacitor", one: "Flux Capacitor", other: "Flux Capacitors"},
+	{key: "flux-capacitor", one: "Flux capacitor", other: "Flux capacitors"},
 	{key: "hoverboard", one: "Hoverboard", other: "Hoverboards"},
-	{key: "rubber-duck", one: "Rubber Duck", other: "Rubber Ducks"},
-	{key: "sock-drawer", one: "Sock Drawer", other: "Sock Drawers"},
-	{key: "tea-kettle", one: "Tea Kettle", other: "Tea Kettles"},
-	{key: "moon-cheese", one: "Moon Cheese Wheel", other: "Moon Cheese Wheels"},
-	{key: "yeti-sighting", one: "Yeti Sighting", other: "Yeti Sightings"},
-	{key: "banana-stand", one: "Banana Stand", other: "Banana Stands"},
+	{key: "rubber-duck", one: "Rubber duck", other: "Rubber ducks"},
+	{key: "sock-drawer", one: "Sock drawer", other: "Sock drawers"},
+	{key: "tea-kettle", one: "Tea kettle", other: "Tea kettles"},
+	{key: "moon-cheese", one: "Moon cheese wheel", other: "Moon cheese wheels"},
+	{key: "yeti-sighting", one: "Yeti sighting", other: "Yeti sightings"},
+	{key: "banana-stand", one: "Banana stand", other: "Banana stands"},
 }
 
 // ltFakeTargetDiscovery adds the target type and attribute descriptions on top of
@@ -264,11 +264,11 @@ func fakeTargetTypeAction(index int) action_kit_sdk.Action[DoNothingActionState]
 	return NewDoNothingActionWithLabel(
 		fakeTargetTypeIdPrefix+spec.key,
 		action_kit_api.TargetSelectionTemplate{
-			Label:       "by name",
+			Label:       "By name",
 			Description: new(fmt.Sprintf("Find %s by name.", spec.one)),
 			Query:       fmt.Sprintf("loadtest.%s.name=\"\"", spec.key),
 		},
-		fmt.Sprintf("Do Nothing (%s)", spec.one),
+		fmt.Sprintf("Do nothing (%s)", spec.one),
 		actionCategoryBrokenTarget,
 	)
 }
