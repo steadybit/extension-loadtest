@@ -5,6 +5,7 @@ package extloadtest
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
@@ -265,7 +266,7 @@ func fakeTargetTypeAction(index int) action_kit_sdk.Action[DoNothingActionState]
 		fakeTargetTypeIdPrefix+spec.key,
 		action_kit_api.TargetSelectionTemplate{
 			Label:       "By name",
-			Description: new(fmt.Sprintf("Find %s by name.", spec.one)),
+			Description: new(fmt.Sprintf("Find %s by name", strings.ToLower(spec.one))),
 			Query:       fmt.Sprintf("loadtest.%s.name=\"\"", spec.key),
 		},
 		fmt.Sprintf("Do nothing (%s)", spec.one),
