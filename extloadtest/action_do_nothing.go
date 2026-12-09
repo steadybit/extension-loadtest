@@ -77,7 +77,7 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "foo",
 				Label:       "Example parameter 1",
-				Description: new("Example parameter"),
+				Description: new("Example parameter."),
 				Type:        action_kit_api.ActionParameterTypeString,
 			},
 			{
@@ -89,7 +89,7 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "bar",
 				Label:       "Example parameter 2",
-				Description: new("Example parameter"),
+				Description: new("Example parameter."),
 				Type:        action_kit_api.ActionParameterTypeString,
 			},
 		},

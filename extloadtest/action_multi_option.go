@@ -49,7 +49,7 @@ func (l *multiOptionParameterAction) Describe() action_kit_api.ActionDescription
 			{
 				Name:         "Parameter with option",
 				Label:        "Option",
-				Description:  new("Select on option (static, k8s.container_id, k8s.deployment)"),
+				Description:  new("Select on option (static, k8s.container_id, k8s.deployment)."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				Advanced:     new(true),
 				DefaultValue: new("none"),

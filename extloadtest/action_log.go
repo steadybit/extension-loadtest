@@ -78,7 +78,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          l.actionId,
 		Label:       l.actionLabel,
-		Description: "Logs a message for the given duration to the agent log",
+		Description: "Logs a message for the given duration to the agent log.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType:         l.targetId,

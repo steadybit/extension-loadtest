@@ -49,7 +49,7 @@ func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_loadtest.show_multiple_widgets",
 		Label:       "Render widgets",
-		Description: "Showcase for multiple widgets in the run view",
+		Description: "Showcase for multiple widgets in the run view.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType:  "com.steadybit.extension_host.host",
