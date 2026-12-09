@@ -99,7 +99,7 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 func (l *doNothingAction) Prepare(_ context.Context, _ *DoNothingActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config DoNothingActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	return &action_kit_api.PrepareResult{Messages: new([]action_kit_api.Message{

@@ -447,7 +447,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 func (l *logAction) Prepare(_ context.Context, state *LogActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config LogActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 	state.FormattedMessage = fmt.Sprintf(config.Message, request.Target.Name)
 	state.ErrorEndpoint = config.ErrorEndpoint
@@ -610,7 +610,7 @@ func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_
 	if state.AddArtifact {
 		content, err := extfile.File2Base64("./revision.txt")
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to encode dummy-artifact.txt.", err)
+			return nil, extension_kit.ToError("Failed to encode dummy-artifact.txt", err)
 		}
 		artifacts = append(artifacts, action_kit_api.Artifact{
 			Label: "dummy-artifact.txt",

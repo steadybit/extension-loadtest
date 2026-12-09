@@ -92,7 +92,7 @@ func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 func (r *recreateAction) Prepare(_ context.Context, state *RecreateActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config RecreateActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	var prepareFailureRate = float64(config.PrepareFailureRate) / 100.0

@@ -105,7 +105,7 @@ func (preflight *GithubActionPreflight) Status(_ context.Context, state *GithubA
 		}
 	} else if state.ExecutionName != nil && strings.Contains(strings.ToLower(*state.ExecutionName), "inflighterror") {
 		if state.Started != nil && time.Since(*state.Started).Seconds() > 10 {
-			return nil, extension_kit.ToError("Simulated error for inflight checks after 10 seconds.", nil)
+			return nil, extension_kit.ToError("Simulated error for inflight checks after 10 seconds", nil)
 		}
 	} else if state.ExecutionName != nil && strings.Contains(strings.ToLower(*state.ExecutionName), "inflightfailed") {
 		if state.Started != nil && time.Since(*state.Started).Seconds() > 10 {
