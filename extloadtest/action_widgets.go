@@ -56,8 +56,8 @@ func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 			TargetQuery: new("steadybit.loadtest=\"true\""),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "Host name",
-					Description: new("Find by host name"),
+					Label:       "Hostname",
+					Description: new("Find by hostname"),
 					Query:       "host.hostname=\"\"",
 				},
 			}),

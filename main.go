@@ -66,8 +66,8 @@ func main() {
 	action_kit_sdk.RegisterAction(extloadtest.NewTargetlessAction())
 	action_kit_sdk.RegisterAction(extloadtest.NewMultiOptionParameterAction())
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.host", "com.steadybit.extension_host.host", action_kit_api.TargetSelectionTemplate{
-		Label:       "By host name",
-		Description: new("Find host by host name."),
+		Label:       "By hostname",
+		Description: new("Find host by hostname"),
 		Query:       "host.hostname=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.ec2-instance", "com.steadybit.extension_aws.ec2-instance", action_kit_api.TargetSelectionTemplate{
@@ -77,7 +77,7 @@ func main() {
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.container", "com.steadybit.extension_container.container", action_kit_api.TargetSelectionTemplate{
 		Label:       "By Kubernetes deployment",
-		Description: new("Find container by Kubernetes deployment."),
+		Description: new("Find container by Kubernetes deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.kubernetes-deployment", "com.steadybit.extension_kubernetes.kubernetes-deployment", action_kit_api.TargetSelectionTemplate{
@@ -87,12 +87,12 @@ func main() {
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewDoNothingAction("com.steadybit.extension_container.container", action_kit_api.TargetSelectionTemplate{
 		Label:       "By Kubernetes deployment",
-		Description: new("Find container by Kubernetes deployment."),
+		Description: new("Find container by Kubernetes deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewDoNothingAction("com.steadybit.extension_kubernetes.kubernetes-deployment", action_kit_api.TargetSelectionTemplate{
 		Label:       "By Kubernetes deployment",
-		Description: new("Find container by Kubernetes deployment."),
+		Description: new("Find container by Kubernetes deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewWidgetAction())
