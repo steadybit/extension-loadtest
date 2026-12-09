@@ -344,8 +344,8 @@ func (t *TargetData) RegisterRecreateActions() {
 	action_kit_sdk.RegisterAction(NewRecreateAction(
 		"com.steadybit.extension_host.host",
 		action_kit_api.TargetSelectionTemplate{
-			Label:       "by host name",
-			Description: new("Find host by host name."),
+			Label:       "By hostname",
+			Description: new("Find host by hostname"),
 			Query:       "host.hostname=\"\"",
 		},
 		func(name string) {
@@ -363,8 +363,8 @@ func (t *TargetData) RegisterRecreateActions() {
 	action_kit_sdk.RegisterAction(NewRecreateAction(
 		"com.steadybit.extension_container.container",
 		action_kit_api.TargetSelectionTemplate{
-			Label:       "by kubernetes deployment",
-			Description: new("Find container by kubernetes deployment."),
+			Label:       "By Kubernetes deployment",
+			Description: new("Find container by Kubernetes deployment"),
 			Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 		},
 		func(name string) {

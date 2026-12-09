@@ -48,16 +48,16 @@ func (l *widgetAction) NewEmptyState() WidgetActionState {
 func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_loadtest.show_multiple_widgets",
-		Label:       "Render Widgets",
-		Description: "Showcase for multiple widgets in the run view",
+		Label:       "Render widgets",
+		Description: "Showcase for multiple widgets in the run view.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType:  "com.steadybit.extension_host.host",
 			TargetQuery: new("steadybit.loadtest=\"true\""),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "host name",
-					Description: new("Find by host name"),
+					Label:       "Hostname",
+					Description: new("Find by hostname"),
 					Query:       "host.hostname=\"\"",
 				},
 			}),
@@ -82,7 +82,7 @@ func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Example State Over Time Widget 1",
+				Title: "Example state over time widget 1",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.type-1",
 				},
@@ -104,7 +104,7 @@ func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 			},
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Example State Over Time Widget 2",
+				Title: "Example state over time widget 2",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.type-2",
 				},
@@ -126,18 +126,18 @@ func (l *widgetAction) Describe() action_kit_api.ActionDescription {
 			},
 			action_kit_api.LogWidget{
 				Type:    action_kit_api.ComSteadybitWidgetLog,
-				Title:   "Log Widget",
+				Title:   "Log widget",
 				LogType: TYPE_LOG_EXAMPLE,
 			},
 			action_kit_api.MarkdownWidget{
 				Type:        action_kit_api.ComSteadybitWidgetMarkdown,
-				Title:       "Example Markdown Widget with appending content",
+				Title:       "Example Markdown widget with appending content",
 				MessageType: TYPE_MARKDOWN_APPEND_EXAMPLE,
 				Append:      true,
 			},
 			action_kit_api.MarkdownWidget{
 				Type:        action_kit_api.ComSteadybitWidgetMarkdown,
-				Title:       "Example Markdown Widget with replacing content",
+				Title:       "Example Markdown widget with replacing content",
 				MessageType: TYPE_MARKDOWN_REPLACE_EXAMPLE,
 				Append:      false,
 			},

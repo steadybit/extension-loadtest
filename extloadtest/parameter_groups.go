@@ -9,9 +9,9 @@ import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 // every parameter type inside a group, and a long group without a description. "Add a dummy artifact" stays advanced
 // without a group, so it is shown in "Additional Settings" next to them.
 const (
-	groupFaultInjection = "Fault Injection"
-	groupParameterTypes = "Parameter Types"
-	groupManyParameters = "Many Parameters"
+	groupFaultInjection = "Fault injection"
+	groupParameterTypes = "Parameter types"
+	groupManyParameters = "Many parameters"
 )
 
 var (

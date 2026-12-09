@@ -54,8 +54,8 @@ func (r *recreateAction) NewEmptyState() RecreateActionState {
 func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.recreate", r.targetId),
-		Label:       "Recreate Targets",
-		Description: "Simulate targets removal and creation by altering the id",
+		Label:       "Recreate targets",
+		Description: "Simulate targets removal and creation by altering the ID.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType:  r.targetId,
@@ -71,16 +71,16 @@ func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "prepareFailureRate",
-				Label:        "Prepare Failure Rate",
-				Description:  new("The rate of prepare calls to fail"),
+				Label:        "Prepare failure rate",
+				Description:  new("The rate of prepare calls to fail."),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("0"),
 				Required:     new(true),
 			},
 			{
 				Name:         "startFailureRate",
-				Label:        "Start Failure Rate",
-				Description:  new("The rate of Start calls to fail"),
+				Label:        "Start failure rate",
+				Description:  new("The rate of start calls to fail."),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("0"),
 				Required:     new(true),
@@ -92,7 +92,7 @@ func (r *recreateAction) Describe() action_kit_api.ActionDescription {
 func (r *recreateAction) Prepare(_ context.Context, state *RecreateActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config RecreateActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	var prepareFailureRate = float64(config.PrepareFailureRate) / 100.0

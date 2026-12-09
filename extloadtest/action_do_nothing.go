@@ -36,7 +36,7 @@ type DoNothingActionConfig struct {
 }
 
 func NewDoNothingAction(targetId string, selectionTemplate action_kit_api.TargetSelectionTemplate) action_kit_sdk.Action[DoNothingActionState] {
-	return NewDoNothingActionWithLabel(targetId, selectionTemplate, "Do Nothing", actionCategoryLoadtest)
+	return NewDoNothingActionWithLabel(targetId, selectionTemplate, "Do nothing", actionCategoryLoadtest)
 }
 
 // NewDoNothingActionWithLabel lets callers registering several of these tell them
@@ -76,8 +76,8 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:        "foo",
-				Label:       "Example Parameter 1",
-				Description: new("Example parameter"),
+				Label:       "Example parameter 1",
+				Description: new("Example parameter."),
 				Type:        action_kit_api.ActionParameterTypeString,
 			},
 			{
@@ -88,8 +88,8 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "bar",
-				Label:       "Example Parameter 2",
-				Description: new("Example parameter"),
+				Label:       "Example parameter 2",
+				Description: new("Example parameter."),
 				Type:        action_kit_api.ActionParameterTypeString,
 			},
 		},
@@ -99,7 +99,7 @@ func (l *doNothingAction) Describe() action_kit_api.ActionDescription {
 func (l *doNothingAction) Prepare(_ context.Context, _ *DoNothingActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config DoNothingActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	return &action_kit_api.PrepareResult{Messages: new([]action_kit_api.Message{

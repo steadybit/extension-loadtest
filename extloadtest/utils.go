@@ -20,7 +20,7 @@ import (
 const (
 	actionTechnology           = "Debug"
 	actionCategoryLoadtest     = "Loadtest"
-	actionCategoryBrokenTarget = "Loadtest Broken Target"
+	actionCategoryBrokenTarget = "Loadtest broken target"
 )
 
 func updateTargetId(targets []discovery_kit_api.Target, name, targetType string) []discovery_kit_api.Target {

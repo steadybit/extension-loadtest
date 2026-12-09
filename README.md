@@ -43,7 +43,7 @@ in two places:
 - every target carries the `loadtest.icon` attribute. It is shared by all pseudo target types (the
   `loadtest.<type>.name` and `loadtest.<type>.serial` attributes are per type), so the explorer can group
   by it and put the three cases side by side. It is also the second column of every type's target table.
-- the target type label names it, e.g. *Flux Capacitor (none icon)*, *Hoverboard (broken icon)*. A target
+- the target type label names it, e.g. *Flux capacitor (none icon)*, *Hoverboard (broken icon)*. A target
   type carries no attributes of its own, so the label is the only place this can show where the type
   itself is rendered.
 
@@ -55,8 +55,8 @@ actions do nothing at all beyond logging that they ran:
 
 | Action id                                                 | Label                         | Target type                                      |
 |-----------------------------------------------------------|-------------------------------|--------------------------------------------------|
-| `com.steadybit.extension_loadtest.nothing.flux-capacitor` | `Do Nothing (Flux Capacitor)` | `com.steadybit.extension_loadtest.flux-capacitor` |
-| `com.steadybit.extension_loadtest.nothing.hoverboard`     | `Do Nothing (Hoverboard)`     | `com.steadybit.extension_loadtest.hoverboard`     |
+| `com.steadybit.extension_loadtest.nothing.flux-capacitor` | `Do nothing (Flux capacitor)` | `com.steadybit.extension_loadtest.flux-capacitor` |
+| `com.steadybit.extension_loadtest.nothing.hoverboard`     | `Do nothing (Hoverboard)`     | `com.steadybit.extension_loadtest.hoverboard`     |
 | ...                                                       | ...                           | ...                                              |
 
 Every action of this extension is registered under the `Debug` **technology**; the **category** separates
@@ -65,10 +65,10 @@ these from the rest, the way `extension-aws` uses the `AWS` technology with `EC2
 | Technology | Category                 | Actions                                                        |
 |------------|--------------------------|----------------------------------------------------------------|
 | `Debug`    | `Loadtest`               | the long-standing loadtest actions (log, recreate, widgets, ...) |
-| `Debug`    | `Loadtest Broken Target` | the no-op action of each pseudo target type                    |
+| `Debug`    | `Loadtest broken target` | the no-op action of each pseudo target type                    |
 
-Their labels name the type - the action picker shows the label and nothing else, so a shared *Do Nothing*
-across all of them would be unusable. Targets are selected `by name` via `loadtest.<type>.name`.
+Their labels name the type - the action picker shows the label and nothing else, so a shared *Do nothing*
+across all of them would be unusable. Targets are selected `By name` via `loadtest.<type>.name`.
 
 ```bash
 STEADYBIT_EXTENSION_FAKE_TARGET_TYPE_COUNT=5 \
@@ -115,7 +115,7 @@ helm upgrade steadybit-extension-loadtest \
     steadybit-extension-loadtest/steadybit-extension-loadtest
 ```
 
-### Linux Package
+### Linux package
 
 This extension is currently not available as a Linux package.
 
@@ -125,7 +125,7 @@ Make sure that the extension is registered with the agent. In most cases this is
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
