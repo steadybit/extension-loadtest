@@ -486,7 +486,7 @@ func (l *logAction) Prepare(_ context.Context, state *LogActionState, request ac
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Called `prepare` for logging \"%+v\"", state),
+				Message: fmt.Sprintf("Called \"prepare\" for logging \"%+v\"", state),
 			},
 		}),
 		Modifications: new(
@@ -522,7 +522,7 @@ func (l *logAction) Start(_ context.Context, state *LogActionState) (*action_kit
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Called `start` for logging \"%+v\"", state),
+				Message: fmt.Sprintf("Called \"start\" for logging \"%+v\"", state),
 			},
 		}),
 		Modifications: new(
@@ -584,7 +584,7 @@ func (l *logAction) Status(_ context.Context, state *LogActionState) (*action_ki
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Called `status` for logging \"%+v\"", state),
+				Message: fmt.Sprintf("Called \"status\" for logging \"%+v\"", state),
 			},
 		}),
 		Modifications: new(
@@ -623,7 +623,7 @@ func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Called `stop` for logging \"%+v\" - previous step: \"%s\"", state, previousStep),
+				Message: fmt.Sprintf("Called \"stop\" for logging \"%+v\" - previous step: \"%s\"", state, previousStep),
 			},
 		}),
 		Modifications: new(
