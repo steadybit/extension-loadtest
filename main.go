@@ -91,8 +91,8 @@ func main() {
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewDoNothingAction("com.steadybit.extension_kubernetes.kubernetes-deployment", action_kit_api.TargetSelectionTemplate{
-		Label:       "Kubernetes deployment",
-		Description: new("Find container by Kubernetes deployment"),
+		Label:       "Cluster, namespace and deployment",
+		Description: new("Find deployment by cluster, namespace and deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewWidgetAction())
