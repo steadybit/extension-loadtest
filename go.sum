@@ -98,8 +98,8 @@ github.com/steadybit/discovery-kit/go/discovery_kit_test v1.2.2 h1:z6sSjOY/PJMyW
 github.com/steadybit/discovery-kit/go/discovery_kit_test v1.2.2/go.mod h1:QJKCpw29htOjS6ySVuuy6sVi5A34TPunGZZUXs+Lrxk=
 github.com/steadybit/event-kit/go/event_kit_api v1.6.4 h1:7AAeOAyzqkJ5cHXMpGS9cwB1qCRwADGczr3GmqUl70Y=
 github.com/steadybit/event-kit/go/event_kit_api v1.6.4/go.mod h1:4LnV6bQUCzMfbb1iQzsD8k+uRWv1YK82LDszi7hkrjY=
-github.com/steadybit/extension-kit v1.13.3 h1:vz8nev3AwKMQwl2GCz0GtTAgBVpbG7PkDPBT71LqAUE=
-github.com/steadybit/extension-kit v1.13.3/go.mod h1:70xr/FvVy2wnpYZr72pXFUs7zt1jR516te8XGNQuJjA=
+github.com/steadybit/extension-kit v1.13.4 h1:7lz+8wyYO/9A/K+xycbN7K5ZqAWBLV/2FkrZ8jOZr1c=
+github.com/steadybit/extension-kit v1.13.4/go.mod h1:70xr/FvVy2wnpYZr72pXFUs7zt1jR516te8XGNQuJjA=
 github.com/steadybit/preflight-kit/go/preflight_kit_api v1.4.8 h1:KoHiB15PegoIb85UTrLeWgeLZZJD1aDFGLKCnoQEdxM=
 github.com/steadybit/preflight-kit/go/preflight_kit_api v1.4.8/go.mod h1:nlGm3fEP5wL4ZiR987NMAJpZh0xmXE8Q3tleP1DOomk=
 github.com/steadybit/preflight-kit/go/preflight_kit_sdk/v2 v2.2.2 h1:Wj7yxe0uHr5U8/m7INp+GCR0nKscrGiiKYoj44FKIQY=
