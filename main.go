@@ -66,33 +66,33 @@ func main() {
 	action_kit_sdk.RegisterAction(extloadtest.NewTargetlessAction())
 	action_kit_sdk.RegisterAction(extloadtest.NewMultiOptionParameterAction())
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.host", "com.steadybit.extension_host.host", action_kit_api.TargetSelectionTemplate{
-		Label:       "By hostname",
+		Label:       "Hostname",
 		Description: new("Find host by hostname"),
 		Query:       "host.hostname=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.ec2-instance", "com.steadybit.extension_aws.ec2-instance", action_kit_api.TargetSelectionTemplate{
-		Label:       "By instance ID",
+		Label:       "Instance ID",
 		Description: new("Find EC2 instance by instance ID"),
 		Query:       "aws-ec2.instance.id=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.container", "com.steadybit.extension_container.container", action_kit_api.TargetSelectionTemplate{
-		Label:       "By Kubernetes deployment",
+		Label:       "Kubernetes deployment",
 		Description: new("Find container by Kubernetes deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewLogAction("com.steadybit.extension_loadtest.log.kubernetes-deployment", "com.steadybit.extension_kubernetes.kubernetes-deployment", action_kit_api.TargetSelectionTemplate{
-		Label:       "Default",
+		Label:       "Cluster, namespace and deployment",
 		Description: new("Find deployment by cluster, namespace and deployment"),
 		Query:       "k8s.cluster-name=\"\" AND k8s.namespace=\"\" AND k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewDoNothingAction("com.steadybit.extension_container.container", action_kit_api.TargetSelectionTemplate{
-		Label:       "By Kubernetes deployment",
+		Label:       "Kubernetes deployment",
 		Description: new("Find container by Kubernetes deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewDoNothingAction("com.steadybit.extension_kubernetes.kubernetes-deployment", action_kit_api.TargetSelectionTemplate{
-		Label:       "By Kubernetes deployment",
-		Description: new("Find container by Kubernetes deployment"),
+		Label:       "Cluster, namespace and deployment",
+		Description: new("Find deployment by cluster, namespace and deployment"),
 		Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 	}))
 	action_kit_sdk.RegisterAction(extloadtest.NewWidgetAction())

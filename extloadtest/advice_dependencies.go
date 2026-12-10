@@ -48,15 +48,15 @@ func GetAdviceDescriptionKubernetesDeploymentDependencies() advice_kit_api.Advic
 					}, {
 						Id:                 "com.steadybit.extension-loadtest.advice.dependencies.validation.template",
 						Name:               "Dependencies validation via template - ${target.attr('steadybit.label')} depends on ${each.value} ",
-						Description:        new("This validation creates multiple an *experiments* based on target dependencies. This one is for ${each.value}."),
+						Description:        new("This validation creates multiple *experiments* based on target dependencies. This one is for ${each.value}."),
 						ShortDescription:   "With dependency ${each.value}",
 						Type:               advice_kit_api.EXPERIMENT,
 						ForEachAttribute:   new("k8s.dependencies"),
 						ExperimentTemplate: new(advice_kit_api.ExperimentTemplate(LoadFile("advice_loadtest_validation_experiment_template_dependency.json"))),
 					}, {
 						Id:               "com.steadybit.extension-loadtest.advice.dependencies.validation.experiment",
-						Name:             "Dependencies validation via experiment- ${target.attr('steadybit.label')} depends on ${each.value}",
-						Description:      new("This validation creates multiple an *experiments* based on target dependencies. This one is for ${each.value}."),
+						Name:             "Dependencies validation via experiment - ${target.attr('steadybit.label')} depends on ${each.value}",
+						Description:      new("This validation creates multiple *experiments* based on target dependencies. This one is for ${each.value}."),
 						ShortDescription: "With dependency ${each.value}",
 						Type:             advice_kit_api.EXPERIMENT,
 						ForEachAttribute: new("k8s.dependencies"),
@@ -64,7 +64,7 @@ func GetAdviceDescriptionKubernetesDeploymentDependencies() advice_kit_api.Advic
 					}, {
 						Id:               "com.steadybit.extension-loadtest.advice.dependencies.validation.text",
 						Name:             "Dependencies text validation - ${target.attr('steadybit.label')} depends on ${each.value}",
-						Description:      new("This validation creates multiple an *experiments* based on target dependencies. This one is for ${each.value}."),
+						Description:      new("This validation creates multiple *experiments* based on target dependencies. This one is for ${each.value}."),
 						ShortDescription: "With dependency ${each.value}",
 						Type:             advice_kit_api.TEXT,
 						ForEachAttribute: new("k8s.dependencies"),
