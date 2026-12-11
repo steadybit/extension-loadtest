@@ -8,6 +8,10 @@ Internal extension used to load test agent & platform.
 |--------------------------------------------------|--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|----------|---------|
 | `STEADYBIT_EXTENSION_FAKE_TARGET_TYPE_COUNT`     | `loadtest.fakeTargetTypeCount` | Number of pseudo target types to register. Set to `0` to register none at all.                                                                 | no       | `5`     |
 | `STEADYBIT_EXTENSION_FAKE_TARGETS_PER_TYPE`      | `loadtest.fakeTargetsPerType`  | Number of targets discovered per pseudo target type.                                                                                          | no       | `10`    |
+| `STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT` | `loadtest.kubernetesDaemonSetCount` | Number of DaemonSets discovered per service. Each lists many hosts in `host.hostname`, so enriching it from the hosts makes the platform look its sources up by many values. | no | `0` |
+| `STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES` | `loadtest.kubernetesDaemonSetNodes` | Number of hosts the largest DaemonSet runs on; the i-th of n DaemonSets runs on i/n of them. With services enabled, the hosts of the following services are included. | no | `0` |
+| `STEADYBIT_EXTENSION_SERVICE_PORT_FROM` / `_TO`  | `loadtest.servicePortFrom` / `servicePortTo` | Port range of the simulated services, used to name the hosts of the other services in a DaemonSet. | no | `0` |
+| `STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED` | `loadtest.enrichmentHostToDaemonSetEnabled` | Enrich DaemonSets with the `host.os.*` attributes of the hosts they run on. | no | `false` |
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
 extensions:

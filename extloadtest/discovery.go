@@ -335,6 +335,10 @@ func (t *TargetData) RegisterDiscoveries() {
 		discovery_kit_sdk.Register(&ltEdDiscovery{description: getDiscoveryKubernetesContainer, snapshot: t.enrichmentDataSnapshot(&t.kubernetesContainers)})
 		discovery_kit_sdk.Register(&ltTargetDiscovery{description: getDiscoveryKubernetesNode, snapshot: t.targetSnapshot(&t.kubernetesNodes)})
 	}
+	// not gated by DisableKubernetesDiscovery: load tests switch the other Kubernetes types off and these on
+	if config.Config.KubernetesDaemonSetCount > 0 {
+		discovery_kit_sdk.Register(&ltDaemonSetDiscovery{})
+	}
 	if !config.Config.DisableContainerDiscovery {
 		discovery_kit_sdk.Register(&ltTargetDiscovery{description: getDiscoveryContainer, snapshot: t.targetSnapshot(&t.containers)})
 	}

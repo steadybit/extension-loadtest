@@ -56,6 +56,15 @@ type Specification struct {
 	PodsPerDeployment  int `json:"podsPerDeployment" split_words:"true" required:"false" default:"1"`
 	ContainerPerPod    int `json:"containerPerPod" split_words:"true" required:"false" default:"1"`
 
+	// DaemonSets whose host.hostname lists many hosts, so that enriching them from the hosts makes the
+	// platform look up the sources by many values at once. The i-th of n DaemonSets runs on i/n of
+	// KubernetesDaemonSetNodes hosts. With ServicesEnabled the hosts are taken from this service and the
+	// next ones in ServicePortFrom..ServicePortTo, because one service has only Ec2NodeCount hosts.
+	KubernetesDaemonSetCount int `json:"kubernetesDaemonSetCount" split_words:"true" required:"false" default:"0"`
+	KubernetesDaemonSetNodes int `json:"kubernetesDaemonSetNodes" split_words:"true" required:"false" default:"0"`
+	ServicePortFrom          int `json:"servicePortFrom" split_words:"true" required:"false" default:"0"`
+	ServicePortTo            int `json:"servicePortTo" split_words:"true" required:"false" default:"0"`
+
 	AttributeUpdates          AttributeUpdateSpecifications          `split_words:"true" required:"false" default:"[]"`
 	TargetReplacements        TargetReplacementsSpecifications       `split_words:"true" required:"false" default:"[]"`
 	SimulateExtensionRestarts SimulateExtensionRestartSpecifications `split_words:"true" required:"false" default:"[]"`
@@ -83,6 +92,7 @@ type Specification struct {
 	EnrichmentHostToContainerEnabled bool `json:"enrichmentHostToContainerEnabled" split_words:"true" required:"false" default:"false"`
 	EnrichmentContainerToHostEnabled bool `json:"enrichmentContainerToHostEnabled" split_words:"true" required:"false" default:"false"`
 	EnrichmentEc2ToHostEnabled       bool `json:"enrichmentEc2ToHostEnabled" split_words:"true" required:"false" default:"false"`
+	EnrichmentHostToDaemonSetEnabled bool `json:"enrichmentHostToDaemonSetEnabled" split_words:"true" required:"false" default:"false"`
 
 	// Simulate an Event Listener
 	EventListenerEnabled bool `json:"eventListenerEnabled" split_words:"true" required:"false" default:"true"`
@@ -233,6 +243,16 @@ func ValidateConfiguration() {
 		}
 	}
 	validateFakeTargetTypes()
+	validateDaemonSets()
+}
+
+func validateDaemonSets() {
+	if Config.KubernetesDaemonSetCount < 0 || Config.KubernetesDaemonSetNodes < 0 {
+		log.Fatal().Msgf("daemon set count %d and nodes %d must not be negative.", Config.KubernetesDaemonSetCount, Config.KubernetesDaemonSetNodes)
+	}
+	if Config.ServicePortTo < Config.ServicePortFrom {
+		log.Fatal().Msgf("service port to %d must not be below service port from %d.", Config.ServicePortTo, Config.ServicePortFrom)
+	}
 }
 
 func validateFakeTargetTypes() {
