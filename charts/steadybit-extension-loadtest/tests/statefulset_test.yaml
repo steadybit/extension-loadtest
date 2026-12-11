@@ -83,6 +83,24 @@ tests:
             name: STEADYBIT_EXTENSION_FAKE_TARGET_TYPE_COUNT
             value: "0"
 
+  - it: manifest should render the service port range when services are enabled
+    set:
+      loadtest:
+        servicesEnabled: true
+        servicePortFrom: 9000
+        servicePortTo: 9199
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: STEADYBIT_EXTENSION_SERVICE_PORT_FROM
+            value: "9000"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: STEADYBIT_EXTENSION_SERVICE_PORT_TO
+            value: "9199"
+
   - it: manifest should match snapshot with custom image registry
     set:
       image:

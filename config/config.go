@@ -250,7 +250,10 @@ func validateDaemonSets() {
 	if Config.KubernetesDaemonSetCount < 0 || Config.KubernetesDaemonSetNodes < 0 {
 		log.Fatal().Msgf("daemon set count %d and nodes %d must not be negative.", Config.KubernetesDaemonSetCount, Config.KubernetesDaemonSetNodes)
 	}
-	if Config.ServicePortTo < Config.ServicePortFrom {
+	if Config.KubernetesDaemonSetCount > 0 && Config.DisableHostDiscovery {
+		log.Warn().Msg("no daemon sets are discovered: they run on the simulated hosts, and the host discovery is disabled.")
+	}
+	if Config.KubernetesDaemonSetCount > 0 && Config.ServicesEnabled && Config.ServicePortTo < Config.ServicePortFrom {
 		log.Fatal().Msgf("service port to %d must not be below service port from %d.", Config.ServicePortTo, Config.ServicePortFrom)
 	}
 }

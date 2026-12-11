@@ -101,6 +101,13 @@ func TestDaemonSetsUseOwnHostsWithoutServices(t *testing.T) {
 	require.Equal(t, "uid/cluster/loadtest-namespace/ds-1", targets[0].Id)
 }
 
+func TestNoDaemonSetsWithoutHosts(t *testing.T) {
+	withDaemonSets(t, 5, 110)
+	config.Config.DisableHostDiscovery = true
+
+	require.Empty(t, createKubernetesDaemonSetTargets(serviceHost))
+}
+
 func TestNoDaemonSetsByDefault(t *testing.T) {
 	withDaemonSets(t, 0, 110)
 

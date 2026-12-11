@@ -119,6 +119,10 @@ func NewTargetData() *TargetData {
 	if !config.Config.DisableContainerDiscovery {
 		targetsAvailable += len(ec2Containers) + len(gcpContainers) + len(azureContainers)
 	}
+	if config.Config.KubernetesDaemonSetCount > 0 && !config.Config.DisableHostDiscovery {
+		log.Info().Msgf("Generated %d kubernetes daemon sets", config.Config.KubernetesDaemonSetCount)
+		targetsAvailable += config.Config.KubernetesDaemonSetCount
+	}
 	log.Info().Msgf("Total targets available: %d", targetsAvailable)
 
 	return &TargetData{

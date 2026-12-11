@@ -77,7 +77,7 @@ func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
 // first, then those of the following services, wrapping around within ServicePortFrom..ServicePortTo.
 func daemonSetHostnames(host string, limit int) []string {
 	perService := config.Config.Ec2NodeCount
-	if limit <= 0 || perService <= 0 {
+	if limit <= 0 || perService <= 0 || config.Config.DisableHostDiscovery {
 		return nil
 	}
 	result := make([]string, 0, limit)
