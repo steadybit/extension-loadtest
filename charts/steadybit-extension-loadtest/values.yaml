@@ -43,6 +43,12 @@ loadtest:
   enrichmentHostToContainerEnabled: false
   enrichmentContainerToHostEnabled: false
   enrichmentEc2ToHostEnabled: false
+  # loadtest.enrichmentHostToDaemonSetEnabled -- Enrich DaemonSets with the host.os.* attributes of their hosts.
+  enrichmentHostToDaemonSetEnabled: false
+  # loadtest.kubernetesDaemonSetCount -- DaemonSets per service, each listing many hosts (0 discovers none).
+  kubernetesDaemonSetCount: 0
+  # loadtest.kubernetesDaemonSetNodes -- Hosts the largest DaemonSet runs on, across the following services.
+  kubernetesDaemonSetNodes: 0
   # loadtest.podUid -- Override the pod UID. If set, this fixed value is used instead of the actual pod UID from the downward API.
   podUid: null
   attributeUpdates:

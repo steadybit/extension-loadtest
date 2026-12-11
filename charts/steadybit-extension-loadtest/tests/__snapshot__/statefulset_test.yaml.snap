@@ -88,6 +88,12 @@ manifest should match snapshot:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -220,6 +226,12 @@ manifest should match snapshot with custom image registry:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: my-registry.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -352,6 +364,12 @@ manifest should match snapshot with global image pull secrets:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -486,6 +504,12 @@ manifest should match snapshot with global image registry:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: corp-registry.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -618,6 +642,12 @@ manifest should match snapshot with image pull secrets:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -752,6 +782,12 @@ manifest should match snapshot with legacy image name containing registry:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -882,6 +918,12 @@ manifest should match snapshot with overridden poduid:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -1014,6 +1056,12 @@ manifest should render simulateExtensionRestarts:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -1146,6 +1194,12 @@ manifest should render targetReplacements:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
@@ -1276,6 +1330,12 @@ manifest should use empty update values:
                   value: "false"
                 - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
                   value: "false"
+                - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+                  value: "false"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+                  value: "0"
+                - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+                  value: "0"
               image: ghcr.io/steadybit/extension-loadtest:0.0.0
               imagePullPolicy: Always
               livenessProbe:
