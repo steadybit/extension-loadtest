@@ -21,7 +21,7 @@ func createKubernetesDeploymentTargets(nodeCount int, suffix string) []discovery
 	count := nodeCount * config.Config.DeploymentsPerNode
 	result := make([]discovery_kit_api.Target, 0, count)
 	for i := 1; i <= count; i++ {
-		namespace := "loadtest-namespace"
+		namespace := loadtestNamespace
 		deploymentWithOutPodUid := fmt.Sprintf("d-%d-%s", i, suffix)
 		deployment := fmt.Sprintf("%s-%s", config.Config.PodUID, deploymentWithOutPodUid)
 		deploymentLabel := fmt.Sprintf("%s-loadtest-deployment-%d-%s", config.Config.PodUID, i, suffix)

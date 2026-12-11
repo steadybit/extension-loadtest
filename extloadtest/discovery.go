@@ -6,7 +6,6 @@ package extloadtest
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
@@ -146,15 +145,9 @@ func (l ltTargetDiscovery) Describe() discovery_kit_api.DiscoveryDescription {
 }
 
 func (l ltTargetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
-	if config.Config.DiscoveryDelayInMs > 0 {
-		time.Sleep(time.Duration(config.Config.DiscoveryDelayInMs) * time.Millisecond)
-	}
-
 	now := time.Now()
 	typeId := l.description().Id
-
-	// Simulated extension restart: the whole type is unavailable during a restart window.
-	if isExtensionDown(config.Config.FindSimulateExtensionRestartSpecification(typeId), now) {
+	if simulateDiscoveryUnavailable(typeId, now) {
 		return []discovery_kit_api.Target{}, nil
 	}
 
@@ -164,15 +157,7 @@ func (l ltTargetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit
 	targets := l.snapshot()
 	total := len(targets)
 
-	host := ""
-	if config.Config.ServicesEnabled {
-		var key discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
-		if value := ctx.Value(key); value != nil {
-			if httpRequest, ok := value.(*http.Request); ok && httpRequest != nil {
-				host = httpRequest.Host
-			}
-		}
-	}
+	host := requestHost(ctx)
 
 	// Zero-copy fast path: with no host projection and nothing to mutate, serve the
 	// shared slice directly so simulating lots of targets keeps the previous (no
@@ -197,6 +182,36 @@ func (l ltTargetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit
 	return result, nil
 }
 
+// simulateDiscoveryUnavailable applies the configured discovery delay and reports whether the type is
+// inside a simulated extension restart window, during which it serves no targets.
+func simulateDiscoveryUnavailable(typeId string, now time.Time) bool {
+	if config.Config.DiscoveryDelayInMs > 0 {
+		time.Sleep(time.Duration(config.Config.DiscoveryDelayInMs) * time.Millisecond)
+	}
+	return isExtensionDown(config.Config.FindSimulateExtensionRestartSpecification(typeId), now)
+}
+
+// requestHost is the Host the agent addressed this request to, which identifies the simulated extension
+// when ServicesEnabled; empty otherwise.
+func requestHost(ctx context.Context) string {
+	if !config.Config.ServicesEnabled {
+		return ""
+	}
+	var key discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
+	if httpRequest, ok := ctx.Value(key).(*http.Request); ok && httpRequest != nil {
+		return httpRequest.Host
+	}
+	return ""
+}
+
+// withHost prefixes a value with the simulated extension's host, so every service serves distinct targets.
+func withHost(host, value string) string {
+	if host == "" {
+		return value
+	}
+	return host + "#" + value
+}
+
 // copyTargetWithHost deep-copies the base target so serve-time mutations never
 // touch the shared slice, applying the per-service host prefix when host != "".
 func copyTargetWithHost(base *discovery_kit_api.Target, host string) discovery_kit_api.Target {
@@ -212,8 +227,8 @@ func copyTargetWithHost(base *discovery_kit_api.Target, host string) discovery_k
 		target.Attributes[k] = cp
 	}
 	if host != "" {
-		target.Id = fmt.Sprintf("%s#%s", host, base.Id)
-		target.Label = fmt.Sprintf("%s#%s", host, base.Label)
+		target.Id = withHost(host, base.Id)
+		target.Label = withHost(host, base.Label)
 		prefixAttribute(&target, "host.hostname", host)
 		prefixAttribute(&target, "aws-ec2.hostname.internal", host)
 		prefixAttribute(&target, "azure-scale-set-instance.hostname", host)
@@ -241,7 +256,7 @@ func applyAttributeUpdate(attributes map[string][]string, id string, spec *confi
 
 func prefixAttribute(target *discovery_kit_api.Target, attributeName string, prefix string) {
 	if target.Attributes != nil && target.Attributes[attributeName] != nil && len(target.Attributes[attributeName]) > 0 {
-		target.Attributes[attributeName] = []string{fmt.Sprintf("%s#%s", prefix, target.Attributes[attributeName][0])}
+		target.Attributes[attributeName] = []string{withHost(prefix, target.Attributes[attributeName][0])}
 	}
 }
 

@@ -6,17 +6,18 @@ package extloadtest
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/steadybit/discovery-kit/go/discovery_kit_api"
-	"github.com/steadybit/discovery-kit/go/discovery_kit_sdk"
 	"github.com/steadybit/extension-loadtest/config"
 )
 
-const daemonSetTargetType = "com.steadybit.extension_kubernetes.kubernetes-daemonset"
+const (
+	daemonSetTargetType = "com.steadybit.extension_kubernetes.kubernetes-daemonset"
+	loadtestNamespace   = "loadtest-namespace"
+)
 
 func getDiscoveryKubernetesDaemonSet() discovery_kit_api.DiscoveryDescription {
 	return discovery_kit_api.DiscoveryDescription{
@@ -37,20 +38,10 @@ func (ltDaemonSetDiscovery) Describe() discovery_kit_api.DiscoveryDescription {
 }
 
 func (ltDaemonSetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
-	if config.Config.DiscoveryDelayInMs > 0 {
-		time.Sleep(time.Duration(config.Config.DiscoveryDelayInMs) * time.Millisecond)
-	}
-	if isExtensionDown(config.Config.FindSimulateExtensionRestartSpecification(daemonSetTargetType), time.Now()) {
+	if simulateDiscoveryUnavailable(daemonSetTargetType, time.Now()) {
 		return []discovery_kit_api.Target{}, nil
 	}
-	host := ""
-	if config.Config.ServicesEnabled {
-		var key discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
-		if httpRequest, ok := ctx.Value(key).(*http.Request); ok && httpRequest != nil {
-			host = httpRequest.Host
-		}
-	}
-	return createKubernetesDaemonSetTargets(host), nil
+	return createKubernetesDaemonSetTargets(requestHost(ctx)), nil
 }
 
 func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
@@ -60,28 +51,21 @@ func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
 		return []discovery_kit_api.Target{}
 	}
 
-	namespace := "loadtest-namespace"
 	result := make([]discovery_kit_api.Target, 0, count)
 	for i := 1; i <= count; i++ {
 		// ceil(i * n / count): the spread grows from about n/count to n, like DaemonSets restricted
 		// to node pools of different sizes
 		spread := max(1, (i*len(hostnames)+count-1)/count)
 		name := fmt.Sprintf("ds-%d", i)
-		id := fmt.Sprintf("%s/%s/%s/%s", config.Config.PodUID, config.Config.ClusterName, namespace, name)
-		label := fmt.Sprintf("%s-loadtest-daemonset-%d", config.Config.PodUID, i)
-		if host != "" {
-			id = fmt.Sprintf("%s#%s", host, id)
-			label = fmt.Sprintf("%s#%s", host, label)
-		}
 		result = append(result, discovery_kit_api.Target{
-			Id:         id,
+			Id:         withHost(host, fmt.Sprintf("%s/%s/%s/%s", config.Config.PodUID, config.Config.ClusterName, loadtestNamespace, name)),
 			TargetType: daemonSetTargetType,
-			Label:      label,
+			Label:      withHost(host, fmt.Sprintf("%s-loadtest-daemonset-%d", config.Config.PodUID, i)),
 			Attributes: map[string][]string{
-				"host.hostname":      append([]string(nil), hostnames[:spread]...),
+				"host.hostname":      hostnames[:spread:spread],
 				"k8s.cluster-name":   {config.Config.ClusterName},
 				"k8s.daemonset":      {name},
-				"k8s.namespace":      {namespace},
+				"k8s.namespace":      {loadtestNamespace},
 				"steadybit.loadtest": {"true"},
 			},
 		})
@@ -96,19 +80,10 @@ func daemonSetHostnames(host string, limit int) []string {
 	if limit <= 0 || perService <= 0 {
 		return nil
 	}
-	hosts := []string{host}
-	if host != "" {
-		hosts = peerServiceHosts(host)
-	}
-
 	result := make([]string, 0, limit)
-	for _, h := range hosts {
+	for _, h := range peerServiceHosts(host) {
 		for i := 1; i <= perService && len(result) < limit; i++ {
-			name := getHostname(i, "ec2")
-			if h != "" {
-				name = fmt.Sprintf("%s#%s", h, name)
-			}
-			result = append(result, name)
+			result = append(result, withHost(h, getHostname(i, "ec2")))
 		}
 	}
 	return result
@@ -116,8 +91,8 @@ func daemonSetHostnames(host string, limit int) []string {
 
 // peerServiceHosts derives the request hosts of all services from this one's, starting with it. The agent
 // addresses each service by its DNS name, steadybit-extension-loadtest-<port>.<namespace>.svc.cluster.local:<port>,
-// so the port is the only part that differs. Without a port range, or a port in the host, only this host
-// is known.
+// so the port, in the name and after the colon, is the only part that differs. Without a port range, or a
+// port in the host, only this host is known.
 func peerServiceHosts(host string) []string {
 	from, to := config.Config.ServicePortFrom, config.Config.ServicePortTo
 	colon := strings.LastIndex(host, ":")
@@ -129,12 +104,12 @@ func peerServiceHosts(host string) []string {
 		return []string{host}
 	}
 
-	ownPort := strconv.Itoa(own)
+	name, ownPort := host[:colon], host[colon+1:]
 	services := to - from + 1
 	result := make([]string, 0, services)
 	for k := 0; k < services; k++ {
-		port := from + (own-from+k)%services
-		result = append(result, strings.ReplaceAll(host, ownPort, strconv.Itoa(port)))
+		port := strconv.Itoa(from + (own-from+k)%services)
+		result = append(result, strings.Replace(name, "-"+ownPort+".", "-"+port+".", 1)+":"+port)
 	}
 	return result
 }
