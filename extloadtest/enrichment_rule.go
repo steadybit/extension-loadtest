@@ -36,12 +36,27 @@ func (d *ltEnrichmentRuleProvider) DescribeEnrichmentRules() []discovery_kit_api
 	if config.Config.EnrichmentEc2ToHostEnabled {
 		result = append(result, getEC2ToHostEnrichmentRule())
 	}
+	log.Info().Msgf("Enrichment Host to DaemonSet enabled=%t", config.Config.EnrichmentHostToDaemonSetEnabled)
+	if config.Config.EnrichmentHostToDaemonSetEnabled {
+		result = append(result, getHostToDaemonSetEnrichmentRule())
+	}
 	return result
 }
 
+// getHostToDaemonSetEnrichmentRule mirrors extension-aws and extension-gcp, which enrich DaemonSets with the data of
+// the VMs they run on: a DaemonSet lists all its nodes, so the platform looks its sources up by that many values.
+func getHostToDaemonSetEnrichmentRule() discovery_kit_api.TargetEnrichmentRule {
+	return hostOsEnrichmentRule("com.steadybit.extension_loadtest.host-to-daemonset", daemonSetTargetType)
+}
+
 func getHostToContainerEnrichmentRule() discovery_kit_api.TargetEnrichmentRule {
+	return hostOsEnrichmentRule("com.steadybit.extension_loadtest.host-to-container", "com.steadybit.extension_container.container")
+}
+
+// hostOsEnrichmentRule copies the host.os.* attributes of a host to the targets that name it in host.hostname.
+func hostOsEnrichmentRule(id, destType string) discovery_kit_api.TargetEnrichmentRule {
 	return discovery_kit_api.TargetEnrichmentRule{
-		Id:      "com.steadybit.extension_loadtest.host-to-container",
+		Id:      id,
 		Version: extbuild.GetSemverVersionStringOrUnknown(),
 		Src: discovery_kit_api.SourceOrDestination{
 			Type: "com.steadybit.extension_host.host",
@@ -50,7 +65,7 @@ func getHostToContainerEnrichmentRule() discovery_kit_api.TargetEnrichmentRule {
 			},
 		},
 		Dest: discovery_kit_api.SourceOrDestination{
-			Type: "com.steadybit.extension_container.container",
+			Type: destType,
 			Selector: map[string]string{
 				"host.hostname": "${src.host.hostname}",
 			},
