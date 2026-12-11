@@ -106,6 +106,13 @@ func TestNoDaemonSetsWithoutHosts(t *testing.T) {
 
 	config.Config.DisableHostDiscovery = true
 	require.False(t, config.DaemonSetsDiscoverable())
+	require.Empty(t, createKubernetesDaemonSetTargets(serviceHost))
+}
+
+func TestPeerServiceHostsNeedTheServiceDnsName(t *testing.T) {
+	withDaemonSets(t, 1, 1)
+
+	require.Equal(t, []string{"10.0.0.5:9001"}, peerServiceHosts("10.0.0.5:9001"))
 }
 
 func TestNoDaemonSetsByDefault(t *testing.T) {

@@ -45,7 +45,7 @@ loadtest:
   enrichmentEc2ToHostEnabled: false
   # loadtest.enrichmentHostToDaemonSetEnabled -- Enrich DaemonSets with the host.os.* attributes of their hosts.
   enrichmentHostToDaemonSetEnabled: false
-  # loadtest.kubernetesDaemonSetCount -- DaemonSets per service, each listing many hosts (0 discovers none).
+  # loadtest.kubernetesDaemonSetCount -- DaemonSets per service, each listing many hosts (0 discovers none; needs kubernetesDaemonSetNodes too).
   kubernetesDaemonSetCount: 0
   # loadtest.kubernetesDaemonSetNodes -- Hosts the largest DaemonSet runs on, across the following services.
   kubernetesDaemonSetNodes: 0

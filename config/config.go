@@ -259,6 +259,13 @@ func validateDaemonSets() {
 	if Config.KubernetesDaemonSetCount > 0 && Config.ServicesEnabled && Config.ServicePortTo < Config.ServicePortFrom {
 		log.Fatal().Msgf("service port to %d must not be below service port from %d.", Config.ServicePortTo, Config.ServicePortFrom)
 	}
+	hosts := Config.Ec2NodeCount
+	if Config.ServicesEnabled && Config.ServicePortFrom > 0 {
+		hosts *= Config.ServicePortTo - Config.ServicePortFrom + 1
+	}
+	if DaemonSetsDiscoverable() && Config.KubernetesDaemonSetNodes > hosts {
+		log.Warn().Msgf("daemon sets run on at most %d hosts, not %d: there are no more simulated ec2 hosts.", hosts, Config.KubernetesDaemonSetNodes)
+	}
 }
 
 func validateFakeTargetTypes() {

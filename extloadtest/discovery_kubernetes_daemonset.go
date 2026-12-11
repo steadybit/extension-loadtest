@@ -44,9 +44,12 @@ func (ltDaemonSetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_ki
 }
 
 func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
+	if !config.DaemonSetsDiscoverable() {
+		return []discovery_kit_api.Target{}
+	}
 	count := config.Config.KubernetesDaemonSetCount
 	hostnames := daemonSetHostnames(host, config.Config.KubernetesDaemonSetNodes)
-	if count <= 0 || len(hostnames) == 0 {
+	if len(hostnames) == 0 {
 		return []discovery_kit_api.Target{}
 	}
 
@@ -91,7 +94,7 @@ func daemonSetHostnames(host string, limit int) []string {
 // peerServiceHosts derives the request hosts of all services from this one's, starting with it. The agent
 // addresses each service by its DNS name, steadybit-extension-loadtest-<port>.<namespace>.svc.cluster.local:<port>,
 // so the port, in the name and after the colon, is the only part that differs. Without a port range, or a
-// port in the host, only this host is known.
+// port in the host, or a host that is not such a DNS name (an IP, say), only this host is known.
 func peerServiceHosts(host string) []string {
 	from, to := config.Config.ServicePortFrom, config.Config.ServicePortTo
 	colon := strings.LastIndex(host, ":")
@@ -104,6 +107,9 @@ func peerServiceHosts(host string) []string {
 	}
 
 	name, ownPort := host[:colon], host[colon+1:]
+	if !strings.Contains(name, "-"+ownPort+".") {
+		return []string{host}
+	}
 	services := to - from + 1
 	result := make([]string, 0, services)
 	for k := 0; k < services; k++ {
