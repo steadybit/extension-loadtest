@@ -119,8 +119,8 @@ func NewTargetData() *TargetData {
 	if !config.Config.DisableContainerDiscovery {
 		targetsAvailable += len(ec2Containers) + len(gcpContainers) + len(azureContainers)
 	}
-	if config.Config.KubernetesDaemonSetCount > 0 && !config.Config.DisableHostDiscovery {
-		log.Info().Msgf("Generated %d kubernetes daemon sets", config.Config.KubernetesDaemonSetCount)
+	if config.DaemonSetsDiscoverable() {
+		log.Info().Msgf("Serving %d kubernetes daemon sets", config.Config.KubernetesDaemonSetCount)
 		targetsAvailable += config.Config.KubernetesDaemonSetCount
 	}
 	log.Info().Msgf("Total targets available: %d", targetsAvailable)
@@ -149,11 +149,11 @@ func (l ltTargetDiscovery) Describe() discovery_kit_api.DiscoveryDescription {
 }
 
 func (l ltTargetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
-	now := time.Now()
 	typeId := l.description().Id
-	if simulateDiscoveryUnavailable(typeId, now) {
+	if simulateDiscoveryUnavailable(typeId) {
 		return []discovery_kit_api.Target{}, nil
 	}
+	now := time.Now()
 
 	attrSpec := config.Config.FindAttributeUpdate(typeId)
 	replSpec := config.Config.FindTargetReplacementsSpecification(typeId)
@@ -188,12 +188,14 @@ func (l ltTargetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit
 
 // simulateDiscoveryUnavailable applies the configured discovery delay and reports whether the type is
 // inside a simulated extension restart window, during which it serves no targets.
-func simulateDiscoveryUnavailable(typeId string, now time.Time) bool {
+func simulateDiscoveryUnavailable(typeId string) bool {
 	if config.Config.DiscoveryDelayInMs > 0 {
 		time.Sleep(time.Duration(config.Config.DiscoveryDelayInMs) * time.Millisecond)
 	}
-	return isExtensionDown(config.Config.FindSimulateExtensionRestartSpecification(typeId), now)
+	return isExtensionDown(config.Config.FindSimulateExtensionRestartSpecification(typeId), time.Now())
 }
+
+var httpRequestKey discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
 
 // requestHost is the Host the agent addressed this request to, which identifies the simulated extension
 // when ServicesEnabled; empty otherwise.
@@ -201,8 +203,7 @@ func requestHost(ctx context.Context) string {
 	if !config.Config.ServicesEnabled {
 		return ""
 	}
-	var key discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
-	if httpRequest, ok := ctx.Value(key).(*http.Request); ok && httpRequest != nil {
+	if httpRequest, ok := ctx.Value(httpRequestKey).(*http.Request); ok && httpRequest != nil {
 		return httpRequest.Host
 	}
 	return ""
@@ -355,7 +356,7 @@ func (t *TargetData) RegisterDiscoveries() {
 		discovery_kit_sdk.Register(&ltTargetDiscovery{description: getDiscoveryKubernetesNode, snapshot: t.targetSnapshot(&t.kubernetesNodes)})
 	}
 	// not gated by DisableKubernetesDiscovery: load tests switch the other Kubernetes types off and these on
-	if config.Config.KubernetesDaemonSetCount > 0 {
+	if config.DaemonSetsDiscoverable() {
 		discovery_kit_sdk.Register(&ltDaemonSetDiscovery{})
 	}
 	if !config.Config.DisableContainerDiscovery {

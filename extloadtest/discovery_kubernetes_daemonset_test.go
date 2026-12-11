@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/steadybit/discovery-kit/go/discovery_kit_sdk"
 	"github.com/steadybit/extension-loadtest/config"
 	"github.com/stretchr/testify/require"
 )
@@ -103,9 +102,10 @@ func TestDaemonSetsUseOwnHostsWithoutServices(t *testing.T) {
 
 func TestNoDaemonSetsWithoutHosts(t *testing.T) {
 	withDaemonSets(t, 5, 110)
-	config.Config.DisableHostDiscovery = true
+	require.True(t, config.DaemonSetsDiscoverable())
 
-	require.Empty(t, createKubernetesDaemonSetTargets(serviceHost))
+	config.Config.DisableHostDiscovery = true
+	require.False(t, config.DaemonSetsDiscoverable())
 }
 
 func TestNoDaemonSetsByDefault(t *testing.T) {
@@ -115,6 +115,5 @@ func TestNoDaemonSetsByDefault(t *testing.T) {
 }
 
 func requestContext(host string) context.Context {
-	var key discovery_kit_sdk.HttpRequestContextKey = "httpRequest"
-	return context.WithValue(context.Background(), key, &http.Request{Host: host})
+	return context.WithValue(context.Background(), httpRequestKey, &http.Request{Host: host})
 }

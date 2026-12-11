@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/steadybit/discovery-kit/go/discovery_kit_api"
 	"github.com/steadybit/extension-loadtest/config"
@@ -38,7 +37,7 @@ func (ltDaemonSetDiscovery) Describe() discovery_kit_api.DiscoveryDescription {
 }
 
 func (ltDaemonSetDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
-	if simulateDiscoveryUnavailable(daemonSetTargetType, time.Now()) {
+	if simulateDiscoveryUnavailable(daemonSetTargetType) {
 		return []discovery_kit_api.Target{}, nil
 	}
 	return createKubernetesDaemonSetTargets(requestHost(ctx)), nil
@@ -55,7 +54,7 @@ func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
 	for i := 1; i <= count; i++ {
 		// ceil(i * n / count): the spread grows from about n/count to n, like DaemonSets restricted
 		// to node pools of different sizes
-		spread := max(1, (i*len(hostnames)+count-1)/count)
+		spread := (i*len(hostnames) + count - 1) / count
 		name := fmt.Sprintf("ds-%d", i)
 		result = append(result, discovery_kit_api.Target{
 			Id:         withHost(host, fmt.Sprintf("%s/%s/%s/%s", config.Config.PodUID, config.Config.ClusterName, loadtestNamespace, name)),
@@ -77,7 +76,7 @@ func createKubernetesDaemonSetTargets(host string) []discovery_kit_api.Target {
 // first, then those of the following services, wrapping around within ServicePortFrom..ServicePortTo.
 func daemonSetHostnames(host string, limit int) []string {
 	perService := config.Config.Ec2NodeCount
-	if limit <= 0 || perService <= 0 || config.Config.DisableHostDiscovery {
+	if limit <= 0 || perService <= 0 {
 		return nil
 	}
 	result := make([]string, 0, limit)

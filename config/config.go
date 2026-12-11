@@ -56,14 +56,10 @@ type Specification struct {
 	PodsPerDeployment  int `json:"podsPerDeployment" split_words:"true" required:"false" default:"1"`
 	ContainerPerPod    int `json:"containerPerPod" split_words:"true" required:"false" default:"1"`
 
-	// DaemonSets whose host.hostname lists many hosts, so that enriching them from the hosts makes the
-	// platform look up the sources by many values at once. The i-th of n DaemonSets runs on i/n of
-	// KubernetesDaemonSetNodes hosts. With ServicesEnabled the hosts are taken from this service and the
-	// next ones in ServicePortFrom..ServicePortTo, because one service has only Ec2NodeCount hosts.
+	// DaemonSets on many of the simulated EC2 hosts, so that enriching them makes the platform look up their
+	// sources by many values at once.
 	KubernetesDaemonSetCount int `json:"kubernetesDaemonSetCount" split_words:"true" required:"false" default:"0"`
 	KubernetesDaemonSetNodes int `json:"kubernetesDaemonSetNodes" split_words:"true" required:"false" default:"0"`
-	ServicePortFrom          int `json:"servicePortFrom" split_words:"true" required:"false" default:"0"`
-	ServicePortTo            int `json:"servicePortTo" split_words:"true" required:"false" default:"0"`
 
 	AttributeUpdates          AttributeUpdateSpecifications          `split_words:"true" required:"false" default:"[]"`
 	TargetReplacements        TargetReplacementsSpecifications       `split_words:"true" required:"false" default:"[]"`
@@ -79,6 +75,8 @@ type Specification struct {
 
 	// Simulate multiple extensions
 	ServicesEnabled bool `json:"servicesEnabled" split_words:"true" required:"false" default:"false"`
+	ServicePortFrom int  `json:"servicePortFrom" split_words:"true" required:"false" default:"0"`
+	ServicePortTo   int  `json:"servicePortTo" split_words:"true" required:"false" default:"0"`
 
 	// Disable Discoveries
 	DisableAWSDiscovery        bool `json:"disableAWSDiscovery" split_words:"true" required:"false" default:"false"`
@@ -104,6 +102,11 @@ type Specification struct {
 	// register none at all. See extloadtest/discovery_fake_target_types.go.
 	FakeTargetTypeCount int `json:"fakeTargetTypeCount" split_words:"true" required:"false" default:"5"`
 	FakeTargetsPerType  int `json:"fakeTargetsPerType" split_words:"true" required:"false" default:"10"`
+}
+
+// DaemonSetsDiscoverable is whether DaemonSets are configured and there are simulated hosts for them to run on.
+func DaemonSetsDiscoverable() bool {
+	return Config.KubernetesDaemonSetCount > 0 && Config.KubernetesDaemonSetNodes > 0 && Config.Ec2NodeCount > 0 && !Config.DisableHostDiscovery
 }
 
 func IsPodZero() bool {
@@ -250,8 +253,8 @@ func validateDaemonSets() {
 	if Config.KubernetesDaemonSetCount < 0 || Config.KubernetesDaemonSetNodes < 0 {
 		log.Fatal().Msgf("daemon set count %d and nodes %d must not be negative.", Config.KubernetesDaemonSetCount, Config.KubernetesDaemonSetNodes)
 	}
-	if Config.KubernetesDaemonSetCount > 0 && Config.DisableHostDiscovery {
-		log.Warn().Msg("no daemon sets are discovered: they run on the simulated hosts, and the host discovery is disabled.")
+	if Config.KubernetesDaemonSetCount > 0 && !DaemonSetsDiscoverable() {
+		log.Warn().Msg("no daemon sets are discovered: they need daemon set nodes, ec2 nodes and the host discovery.")
 	}
 	if Config.KubernetesDaemonSetCount > 0 && Config.ServicesEnabled && Config.ServicePortTo < Config.ServicePortFrom {
 		log.Fatal().Msgf("service port to %d must not be below service port from %d.", Config.ServicePortTo, Config.ServicePortFrom)

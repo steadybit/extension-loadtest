@@ -21,11 +21,10 @@ func createKubernetesDeploymentTargets(nodeCount int, suffix string) []discovery
 	count := nodeCount * config.Config.DeploymentsPerNode
 	result := make([]discovery_kit_api.Target, 0, count)
 	for i := 1; i <= count; i++ {
-		namespace := loadtestNamespace
 		deploymentWithOutPodUid := fmt.Sprintf("d-%d-%s", i, suffix)
 		deployment := fmt.Sprintf("%s-%s", config.Config.PodUID, deploymentWithOutPodUid)
 		deploymentLabel := fmt.Sprintf("%s-loadtest-deployment-%d-%s", config.Config.PodUID, i, suffix)
-		id := fmt.Sprintf("%s/%s/%s/%s", config.Config.PodUID, config.Config.ClusterName, namespace, deploymentWithOutPodUid)
+		id := fmt.Sprintf("%s/%s/%s/%s", config.Config.PodUID, config.Config.ClusterName, loadtestNamespace, deploymentWithOutPodUid)
 
 		pods := make([]string, 0, config.Config.PodsPerDeployment)
 		containerCount := config.Config.PodsPerDeployment * config.Config.ContainerPerPod
@@ -59,7 +58,7 @@ func createKubernetesDeploymentTargets(nodeCount int, suffix string) []discovery
 			"k8s.label.service-tier":                          {"2"},
 			"k8s.label.tags.datadoghq.com/service":            {"shop-products"},
 			"k8s.label.tags.datadoghq.com/version":            {"1.0.0"},
-			"k8s.namespace":                                   {namespace},
+			"k8s.namespace":                                   {loadtestNamespace},
 			"k8s.pod.name":                                    pods,
 			"k8s.dependencies":                                {"deps1", "deps2"},
 			"steadybit.loadtest":                              {"true"},
