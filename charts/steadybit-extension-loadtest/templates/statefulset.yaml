@@ -157,6 +157,18 @@ spec:
               value: {{ .Values.loadtest.enrichmentContainerToHostEnabled | quote }}
             - name: STEADYBIT_EXTENSION_ENRICHMENT_EC2_TO_HOST_ENABLED
               value: {{ .Values.loadtest.enrichmentEc2ToHostEnabled | quote }}
+            - name: STEADYBIT_EXTENSION_ENRICHMENT_HOST_TO_DAEMON_SET_ENABLED
+              value: {{ .Values.loadtest.enrichmentHostToDaemonSetEnabled | quote }}
+            - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_COUNT
+              value: {{ .Values.loadtest.kubernetesDaemonSetCount | quote }}
+            - name: STEADYBIT_EXTENSION_KUBERNETES_DAEMON_SET_NODES
+              value: {{ .Values.loadtest.kubernetesDaemonSetNodes | quote }}
+            {{- if .Values.loadtest.servicesEnabled }}
+            - name: STEADYBIT_EXTENSION_SERVICE_PORT_FROM
+              value: {{ .Values.loadtest.servicePortFrom | quote }}
+            - name: STEADYBIT_EXTENSION_SERVICE_PORT_TO
+              value: {{ .Values.loadtest.servicePortTo | quote }}
+            {{- end }}
           {{- with .Values.extraEnvFrom }}
           envFrom:
             {{- toYaml . | nindent 12 }}

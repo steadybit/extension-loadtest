@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat: DaemonSets that run on many hosts and an enrichment rule from hosts to DaemonSets, so a load test makes the platform look up enrichment sources by many values (`kubernetesDaemonSetCount`, `kubernetesDaemonSetNodes`, `enrichmentHostToDaemonSetEnabled`)
 - fix: run messages of the log action quote the called step with double quotes instead of backticks
 - fix: texts quote values and labels with double quotes instead of single quotes
 - fix: prefill query labels name what the query is filled with, without a leading "By"; the "Default" label of the deployment log action is now "Cluster, namespace and deployment"
