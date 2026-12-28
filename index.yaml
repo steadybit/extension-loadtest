@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.0.12
+    created: "2026-12-28T15:53:54.085132682Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit loadtest extension Helm chart for Kubernetes.
+    digest: b7391f0168bd1a049d9e42ef46a1757f5351683acb8672c1b699e1959266bf80
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-loadtest
+    sources:
+    - https://github.com/steadybit/extension-loadtest
+    urls:
+    - https://github.com/steadybit/extension-loadtest/releases/download/steadybit-extension-loadtest-1.0.71/steadybit-extension-loadtest-1.0.71.tgz
+    version: 1.0.71
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.0.12
     created: "2026-12-14T10:34:57.802895734Z"
     dependencies:
     - name: extensionlib
@@ -1967,4 +1993,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-loadtest/releases/download/steadybit-extension-loadtest-1.0.1/steadybit-extension-loadtest-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-14T10:34:57.803094473Z"
+generated: "2026-12-28T15:53:54.085706874Z"
