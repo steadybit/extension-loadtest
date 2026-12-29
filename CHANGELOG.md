@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: release binaries are no longer built with coverage instrumentation; it was meant for e2e test builds only
 - feat: DaemonSets that run on many hosts and an enrichment rule from hosts to DaemonSets, so a load test makes the platform look up enrichment sources by many values (`kubernetesDaemonSetCount`, `kubernetesDaemonSetNodes`, `enrichmentHostToDaemonSetEnabled`)
 - fix: run messages of the log action quote the called step with double quotes instead of backticks
 - fix: texts quote values and labels with double quotes instead of single quotes
